@@ -6,7 +6,8 @@ These scripts make sure every command, output, step folder and picture in a chap
 - Google Chrome, for the pictures, at `/Applications/Google Chrome.app` or wherever `CHROME` points
 - the Rust toolchain that the step folders' `rust-toolchain.toml` names
 - the crates of `topcoat-cli` and of every step folder in Cargo's cache, because everything runs with Cargo offline
-- port 3000 free, and port 4000 for chapter 1, because the replays run the dev server there.
+- port 3000 free, and port 4000 for chapter 1, because the replays run the dev server there
+- `curl`, which chapter 2 runs.
 
 ## Check chapters
 
@@ -28,7 +29,7 @@ Outputs go to `target/tutorial-out/NN/`. The site's build for the replays is kep
 
 ## What each file does
 
-- `replay_NN.py REPO OUT [--write-step]` replays chapter NN. Chapter 1's replay installs the CLI into `OUT/cli` and makes the project at `OUT/playtest` with `topcoat new`. Every later replay copies the previous chapter's step folder there. It applies every snippet of the chapter in order, and runs every command the chapter runs. Each command's output goes to `OUT/NN-name.txt`, with the work folder written as `/path/to/playtest`. A replay may also keep the source files of a stage in `OUT/snapshots/<stage>/`, such as the starter's files before chapter 1 changes them. With `--write-step` it writes the finished project to the chapter's step folder. Without it, it prints a line `<file> matches the step folder: True` or `False` for each file it compares, and `check.sh` fails on any `False`.
+- `replay_NN.py REPO OUT [--write-step]` replays chapter NN. Chapter 1's replay installs the CLI into `OUT/cli` and makes the project at `OUT/playtest` with `topcoat new`. Every later replay installs the CLI the same way, from the build chapter 1 keeps, then copies the previous chapter's step folder there and runs `git init` in it. The copy must be a Git repository of its own, as the reader's folder is: the dev server reads `.gitignore` files upward until it meets a repository, and this repository's `.gitignore` leaves out `target/`, where the copy sits. It applies every snippet of the chapter in order, and runs every command the chapter runs. Each command's output goes to `OUT/NN-name.txt`, with the work folder written as `/path/to/playtest`. A replay may also keep the source files of a stage in `OUT/snapshots/<stage>/`, such as the starter's files before chapter 1 changes them. With `--write-step` it writes the finished project to the chapter's step folder. Without it, it prints a line `<file> matches the step folder: True` or `False` for each file it compares, and `check.sh` fails on any `False`.
 - `check_chapter.py CHAPTER REPLAY OUT STEP [--allow FIRST_LINE ...]` checks that every `rust`, `toml`, `css`, `html` and `sh` block of a chapter appears in one of the replay's strings, the step folder or a snapshot, that every line of a `text` block appears in an output, and that every `json` block holds the same data as one line of an output, however it's laid out. It treats build times and log times as equal. `--allow` skips blocks no replay can produce, such as a folder tree, by their first line. `check.sh` lists each chapter's allowed blocks.
 - `check_prose.py CHAPTER ...` finds em and en dashes, American spellings and -ise forms in the prose, outside code and links.
 - `shot.mjs URL OUT.png [--wait TEXT] [--height PIXELS]` takes a picture of a page. It starts Chrome without a window and with a profile of its own, opens the page 800 pixels wide in the light colour scheme, reloads it until its text holds `TEXT`, and saves it at twice its size. It prints the page's title and text as JSON, so a replay can check what the picture shows.
@@ -44,8 +45,9 @@ Copy the newest replay and keep its helpers:
 - `run(name, *command)` runs a command in the work folder and saves its output.
 - `passes(name, *command)` does the same, and stops the replay when the command fails or prints a warning. Use it where the chapter says a command ends well.
 - `Dev(port)` starts `topcoat dev` in the background. `dev.until(name, text)` waits until the dev server prints `text`, such as `ready on http://127.0.0.1:3000` after a build or `waiting for changes` after a failed one, and saves what it printed since the last save. `dev.stop()` stops it as Ctrl+C would.
-- `page(port)` returns the home page's HTML, so the replay can check what the chapter says about it.
-- `shoot(name, wait)` takes a picture of the home page with `shot.mjs` and saves `OUT/name.png`, with the page's title and text in `OUT/NN-name.txt`. Name a picture the chapter shows `NN-name`, and one that is only for you to look at `x-name`.
+- `fetch(path)` returns a page's status and HTML, so the replay can check what the chapter says about it. `head(path)` returns the tags of a page's `<head>`, one to a line, as a chapter shows them.
+- `formatted(stage)` stops the replay when `cargo fmt --check` or `topcoat fmt --check` would change a file. Call it after each stage, so that every snippet is shown as the formatters leave it, not only the last one.
+- `shoot(name, path, wait, height)` takes a picture of a page with `shot.mjs` and saves `OUT/name.png`, with the page's title and text in `OUT/NN-name.txt`. Name a picture the chapter shows `NN-name`, and one that is only for you to look at `x-name`.
 
 Then write the chapter's steps as edits, in the chapter's order:
 

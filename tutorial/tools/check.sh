@@ -23,6 +23,7 @@ export CARGO_NET_OFFLINE=true
 allowed() {
     case "$1" in
         01) printf '%s\n' "playtest/" ;;   # a folder tree
+        02) printf '%s\n' "src/" ;;        # a folder tree
     esac
 }
 

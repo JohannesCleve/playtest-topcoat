@@ -9,9 +9,6 @@ tags: [rust, topcoat]
 # title, part and description into the new chapter's front matter and delete
 # its entry here.
 coming:
-  - title: Pages and layouts
-    part: First pages
-    description: Add the site's other pages, a layout they all share and the links between them.
   - title: A look of its own
     part: First pages
     description: Give the site Plus Out's colours and font, with Tailwind and Topcoat UI.

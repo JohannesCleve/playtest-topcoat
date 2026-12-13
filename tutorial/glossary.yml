@@ -41,3 +41,18 @@ dev server:
   chapter: 1
   kind: topcoat
   means: "What `topcoat dev` runs. It builds the site, bundles its assets and serves it, then does it all again whenever you save a file, and reloads your browser."
+
+metadata:
+  chapter: 2
+  kind: cs
+  means: "What a page says about itself to browsers, search engines and apps that show a preview of a link, such as its title. In Topcoat, layouts and pages set it with `Metadata`."
+
+error boundary:
+  chapter: 2
+  kind: topcoat
+  means: "A part of a view that catches an error from what it wraps and shows something else in its place, while the rest of the page still renders. Topcoat's component `error_boundary` makes one."
+
+status code:
+  chapter: 2
+  kind: cs
+  means: "The number at the start of every response that says how the request went, such as 200 for a page that's there and 404 for one that isn't."
