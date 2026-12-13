@@ -151,3 +151,28 @@ Post/Redirect/Get:
   chapter: 6
   kind: cs
   means: "Answering a form's POST with a redirect to a page, which the browser then loads with GET. Reloading the page then reads it again, and doesn't send the form twice."
+
+runtime:
+  chapter: 7
+  kind: topcoat
+  means: "The part of Topcoat that runs in the browser. You write what a page does there in Rust, and Topcoat turns it into JavaScript and sends it with the page. It needs the `runtime` feature, `RuntimeLayer` and `topcoat::runtime::script()`."
+
+signal:
+  chapter: 7
+  kind: topcoat
+  means: "A value that lives in the browser, made with `signal(cx, ...)`. The server gives it its first value, and everything that reads it updates when it changes."
+
+runtime expression:
+  chapter: 7
+  kind: topcoat
+  means: "Rust inside `$(...)`, which runs on the server for the first HTML and again in the browser, as JavaScript, whenever a signal it reads changes."
+
+event handler:
+  chapter: 7
+  kind: topcoat
+  means: "An attribute that starts with `@`, such as `@click=$(...)`. Its closure runs in the browser when the event happens."
+
+bind attribute:
+  chapter: 7
+  kind: topcoat
+  means: "An attribute that starts with `:`, such as `:disabled=$(...)`. The browser sets it again whenever its expression's value changes."

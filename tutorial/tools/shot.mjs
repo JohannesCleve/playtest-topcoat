@@ -2,14 +2,17 @@
 // shows it: Google Chrome without a window, 800 pixels wide, at twice the
 // pixel density, in light mode. It waits until the page holds the text given
 // with --wait, so a picture taken after an edit shows the rebuilt page, and
-// until the page's web fonts have loaded. It prints the page's title and text
-// as one JSON line, for the replay to check.
+// until the page's web fonts have loaded. Then, in the order given, each --run
+// evaluates a piece of JavaScript in the page, such as a click, and each --then
+// waits until the page holds a text, such as after a form sends the browser to
+// another page. It prints the page's title and text as one JSON line, with the
+// value of each --run, for the replay to check.
 //
 // Chrome is driven through its DevTools protocol, over the WebSocket that Node
 // has built in, so nothing needs installing. Chrome is the one at CHROME, or
 // the usual place on macOS.
 //
-// Usage: node shot.mjs URL OUT.png [--wait TEXT] [--height PIXELS]
+// Usage: node shot.mjs URL OUT.png [--wait TEXT] [--height PIXELS] [--run JS | --then TEXT]...
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,6 +23,10 @@ const option = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : u
 const wait = option('--wait');
 const height = Number(option('--height') ?? 480);
 const width = 800;
+const actions = [];
+for (let i = 0; i < rest.length; i += 1) {
+  if (rest[i] === '--run' || rest[i] === '--then') actions.push([rest[i], rest[(i += 1)]]);
+}
 const chrome = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const devtools = 9233;
 
@@ -99,7 +106,22 @@ try {
     return tab.page(`document.fonts.status === 'loaded'`);
   });
   await sleep(300);
+  const ran = [];
+  for (const [kind, value] of actions) {
+    if (kind === '--run') {
+      // The page's script may still be starting, so give it a moment first.
+      await sleep(500);
+      const { result } = await tab.send('Runtime.evaluate', { expression: value, returnByValue: true, awaitPromise: true });
+      ran.push(result.value ?? null);
+    } else {
+      await waitFor(`the text ${JSON.stringify(value)}`, async () =>
+        tab.page(`document.readyState === 'complete' && document.body.innerText.includes(${JSON.stringify(value)})`),
+      );
+    }
+  }
+  await sleep(300);
   const seen = await tab.page(`({ title: document.title, text: document.body.innerText.trim() })`);
+  if (actions.length) seen.ran = ran;
   const { data } = await tab.send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(out, Buffer.from(data, 'base64'));
   console.log(JSON.stringify(seen));

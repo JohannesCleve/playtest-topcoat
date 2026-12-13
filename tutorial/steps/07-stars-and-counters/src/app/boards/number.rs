@@ -1,0 +1,179 @@
+//! The page of one board, such as /boards/3 for board 3.
+
+use serde::Deserialize;
+use topcoat::{
+    Result,
+    context::{Cx, memoize},
+    metadata::Metadata,
+    router::{
+        content::Form,
+        error::{RouterErrorExt, SeeOther, bad_request, see_other},
+        href, module_param, page, route,
+    },
+    runtime::{Event, signal},
+    view::{View, attributes, component, element_id, view},
+};
+
+use crate::{
+    components::{
+        button::button,
+        card::{card, card_content},
+        label::label,
+        textarea::textarea,
+    },
+    db::db,
+    features::{
+        boards::{self, Board},
+        notes::{self, MAX_LEN, MAX_STARS},
+    },
+};
+
+module_param!(pub number: i64 else not_found);
+
+/// The board in the page's address, read once per request.
+#[memoize(as_ref)]
+async fn board(cx: &Cx) -> Result<Board> {
+    Ok(boards::find(db(cx), *number(cx)?)
+        .await?
+        .ok_or_not_found()?)
+}
+
+/// The page's title, with the board's number in it. Without a board, the
+/// layout's title stays, and the page itself reports the error.
+async fn metadata(cx: &Cx) -> Result<Metadata> {
+    let Ok(board) = board(cx).await else {
+        return Ok(Metadata::new());
+    };
+    Ok(Metadata::new().title(format!("Board {} | Plus Out playtest", board.number)))
+}
+
+#[page(with(Metadata::from_fn(metadata)))]
+pub async fn page(cx: &Cx) -> Result<impl View> {
+    let board = board(cx).await?;
+    let notes = notes::on_board(db(cx), board.number).await?;
+    Ok(view! {
+        <h1>
+            "Board "
+            (board.number)
+        </h1>
+        <p class="text-muted-foreground">
+            "Tier "
+            (&board.tier)
+        </p>
+        note_form(number: board.number)
+        if notes.is_empty() {
+            <p>"No notes yet."</p>
+        } else {
+            <ul class="space-y-3">
+                for note in &notes {
+                    <li>
+                        card(
+                            card_content(
+                                if let Some(stars) = note.stars {
+                                    <p
+                                        class="text-primary"
+                                        role="img"
+                                        aria-label=(format!("{stars} of 5 stars"))
+                                    >
+                                        for n in 1..=MAX_STARS {
+                                            if n <= stars {
+                                                "★"
+                                            } else {
+                                                "☆"
+                                            }
+                                        }
+                                    </p>
+                                }
+                                <p>(&note.body)</p>
+                            )
+                        )
+                    </li>
+                }
+            </ul>
+        }
+    })
+}
+
+/// The form that adds a note to a board.
+#[component]
+async fn note_form(cx: &Cx, number: i64) -> Result<impl View> {
+    let body = element_id(cx);
+    let text = signal(cx, String::new);
+    let stars = signal(cx, || 0_i64);
+    Ok(view! {
+        <form method="post" action=(href!(add, number: number)) class="space-y-3">
+            <fieldset class="space-y-2">
+                <legend class="text-sm leading-none font-medium">"Your stars"</legend>
+                <div class="flex gap-1">
+                    for n in 1..=MAX_STARS {
+                        <button
+                            type="button"
+                            aria-label=(format!("{n} stars"))
+                            class="text-3xl text-muted-foreground data-on:text-primary"
+                            :data-on=$(stars.get() >= n)
+                            :aria-pressed=$(if stars.get() == n {
+                                "true"
+                            } else {
+                                "false"
+                            })
+                            @click=$(|_e| stars.set(n))
+                        >
+                            "★"
+                        </button>
+                    }
+                </div>
+            </fieldset>
+            <input type="hidden" name="stars" :value=$(stars.get())>
+            label(attrs: attributes! { for=(&body) }, "Your note")
+            textarea(
+                attrs: attributes! {
+                    id=(&body)
+                    name="body"
+                    placeholder="What was fun, what was hard, what broke?"
+                    required=""
+                    @input=$(|e: Event| text.set(e.target.value))
+                }
+            )
+            <p
+                class="text-sm text-muted-foreground data-over:text-destructive"
+                :data-over=$(text.get().len() > MAX_LEN)
+            >
+                $(text.get().len())
+                " of 500 bytes"
+            </p>
+            button(
+                attrs: attributes! {
+                    type="submit"
+                    :disabled=$({
+                        let text = text.get();
+                        if stars.get() == 0_i64 {
+                            true
+                        } else if text.len() > MAX_LEN {
+                            true
+                        } else {
+                            text.trim().is_empty()
+                        }
+                    })
+                },
+                "Leave the note"
+            )
+        </form>
+    })
+}
+
+/// The fields of the note form.
+#[derive(Deserialize)]
+struct NewNote {
+    body: String,
+    stars: i64,
+}
+
+/// Keeps a note on this page's board, then sends the browser back to the page.
+#[route(POST)]
+async fn add(cx: &Cx, Form(note): Form<NewNote>) -> Result<SeeOther> {
+    let board = board(cx).await?;
+    let body = notes::check(&note.body, note.stars).map_err(bad_request)?;
+    notes::add(db(cx), board.number, body, note.stars).await?;
+    // Back to the board, so that reloading the page doesn't send the note again.
+    Ok(see_other(href!(page, number: board.number).resolve(cx)))
+}
