@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 150" width="96" height="90" role="img">
+  <title>Pip, thinking</title>
+  <g transform="rotate(-5)">
+<circle cx="42" cy="-46" r="2.5" fill="#D1A542"/>
+<circle cx="52" cy="-56" r="3.5" fill="#D1A542"/>
+<circle cx="64" cy="-62" r="4.5" fill="#D1A542"/>
+<polygon points="0,-56 17.9,-24.7 53.3,-17.3 29,9.4 32.9,45.3 0,30.5 -32.9,45.3 -29,9.4 -53.3,-17.3 -17.9,-24.7" fill="#D1A542" stroke="#D1A542" stroke-width="22" stroke-linejoin="round"/>
+<polygon points="0,-56 17.9,-24.7 53.3,-17.3 29,9.4 32.9,45.3 0,30.5 -32.9,45.3 -29,9.4 -53.3,-17.3 -17.9,-24.7" fill="#F4CD6C" stroke="#F4CD6C" stroke-width="18" stroke-linejoin="round"/>
+<circle cx="-21" cy="4" r="5" fill="#F5A66E"/>
+<circle cx="21" cy="4" r="5" fill="#F5A66E"/>
+<ellipse cx="-9" cy="-10" rx="3.2" ry="4.8" fill="#3A2A0A"/>
+<ellipse cx="11" cy="-10" rx="3.2" ry="4.8" fill="#3A2A0A"/>
+<circle cx="-7.8" cy="-12.6" r="1.2" fill="#FFFFFF"/>
+<circle cx="12.2" cy="-12.6" r="1.2" fill="#FFFFFF"/>
+<path d="M-2 9 Q3 7 8 9" fill="none" stroke="#3A2A0A" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+</svg>

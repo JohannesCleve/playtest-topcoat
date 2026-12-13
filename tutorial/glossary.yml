@@ -1,0 +1,43 @@
+# Every term the series explains, with the chapter that explains it.
+# The site builds its glossary page from this file. A term listed under a
+# chapter that exists must be written in bold in that chapter. Terms planned
+# for a chapter that isn't written yet stay off the page until it is.
+#
+# kind is rust, cs (an idea from computer science), or the crate the term
+# belongs to, such as topcoat.
+# In means, `backticks` mark code.
+
+playtest:
+  chapter: 1
+  kind: cs
+  means: "A session where people play an unfinished game and say what they found, so that its maker can fix and improve it."
+
+CLI:
+  chapter: 1
+  kind: cs
+  means: "A command line interface: a program you use by typing commands in a terminal. Topcoat's CLI gives you the `topcoat` command."
+
+toolchain:
+  chapter: 1
+  kind: rust
+  means: "One release of Rust's tools: the compiler, `cargo` and the standard library. `rustup` installs toolchains, and `rust-toolchain.toml` picks the one a folder uses."
+
+feature:
+  chapter: 1
+  kind: rust
+  means: "An optional part of a crate that you switch on in `Cargo.toml`. Topcoat is split into features, such as `router` and `view`, so a site compiles only the parts it uses."
+
+profile:
+  chapter: 1
+  kind: rust
+  means: "A set of build settings in `Cargo.toml`, such as how much debug information the compiler writes. `cargo build` and `topcoat dev` use the `dev` profile."
+
+localhost:
+  chapter: 1
+  kind: cs
+  means: "Your own computer, as seen from itself. Its address is `127.0.0.1`, and no other computer can reach a server that listens there."
+
+dev server:
+  chapter: 1
+  kind: topcoat
+  means: "What `topcoat dev` runs. It builds the site, bundles its assets and serves it, then does it all again whenever you save a file, and reloads your browser."

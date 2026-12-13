@@ -1,0 +1,44 @@
+# What johannescleve.com says about this series as a whole.
+title: A playtest site in Topcoat
+summary: Build a website in Rust with Topcoat, where the people who play Plus Out leave notes and star ratings, and the game's maker sorts them out.
+# Lowercase names of the languages and crates the series teaches.
+tags: [rust, topcoat]
+
+# The chapters not written yet, in order. They follow the last written
+# chapter, and the site lists them as coming soon. To write one, move its
+# title, part and description into the new chapter's front matter and delete
+# its entry here.
+coming:
+  - title: Pages and layouts
+    part: First pages
+    description: Add the site's other pages, a layout they all share and the links between them.
+  - title: A look of its own
+    part: First pages
+    description: Give the site Plus Out's colours and font, with Tailwind and Topcoat UI.
+  - title: A database
+    part: Boards and notes
+    description: Keep the boards in SQLite with sqlx, and test the code that reads them.
+  - title: One page per board
+    part: Boards and notes
+    description: Give every board a page of its own, found by a parameter in its path.
+  - title: Leave a note
+    part: Boards and notes
+    description: A form that adds a note to a board, checked on the server before it's kept.
+  - title: Stars and counters
+    part: A page that reacts
+    description: Pick a note's stars and count its letters in the browser, with signals written in Rust.
+  - title: Me too
+    part: A page that reacts
+    description: A button that asks the server to count one more player who agrees.
+  - title: Sort and filter
+    part: A page that reacts
+    description: Sort and filter a board's notes, with a shard the server renders again.
+  - title: Sign in
+    part: The owner's side
+    description: A password, a session and pages that only the game's maker can open.
+  - title: Triage
+    part: The owner's side
+    description: Mark each note as fixed, planned or won't fix, and show players what happened to it.
+  - title: Ship it
+    part: Online
+    description: Move to Postgres, and put the site on the internet with Laravel Cloud.
