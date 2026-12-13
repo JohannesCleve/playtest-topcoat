@@ -216,3 +216,28 @@ wildcard:
   chapter: 9
   kind: cs
   means: "A character in a pattern that stands for other text. In SQL's `LIKE`, `%` stands for any text and `_` for exactly one character."
+
+cookie:
+  chapter: 10
+  kind: cs
+  means: "A small piece of text that a site asks the browser to keep. The browser sends it back with every request to that site, until it expires."
+
+session:
+  chapter: 10
+  kind: cs
+  means: "The time from signing in to signing out, and the server's record of it. The browser keeps a token in a cookie, and the database keeps the token's hash and when the session ends."
+
+password hash:
+  chapter: 10
+  kind: cs
+  means: "What a site keeps instead of a password: the result of a function, such as bcrypt, that can't be turned back. To check a password, the site hashes it again and compares."
+
+salt:
+  chapter: 10
+  kind: cs
+  means: "Random bytes mixed into a password before it's hashed, new for each hash and kept as part of it. Two people with the same password get different hashes."
+
+upsert:
+  chapter: 10
+  kind: cs
+  means: "An insert that updates the row instead when it's already there. SQLite writes it as `INSERT ... ON CONFLICT ... DO UPDATE`."
