@@ -47,6 +47,9 @@ OUT.mkdir(parents=True)
 APP, TOOLCHAIN = WORK / "src/app.rs", WORK / "rust-toolchain.toml"
 ENV = dict(os.environ, CARGO_NET_OFFLINE="true", PATH=f"{OUT / 'cli/bin'}:{os.environ['PATH']}")
 ENV.pop("PORT", None)
+# OUT sits inside this repository, and topcoat new only starts a Git repository
+# when the new folder isn't in one already, as a reader's isn't.
+ENV["GIT_CEILING_DIRECTORIES"] = str(OUT)
 runs = 0
 
 
