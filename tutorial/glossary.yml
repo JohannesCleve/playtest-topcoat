@@ -81,3 +81,28 @@ web font:
   chapter: 3
   kind: cs
   means: "A font that a page loads along with its stylesheet, so that visitors see it whether or not their computer has it."
+
+database:
+  chapter: 4
+  kind: cs
+  means: "A program that keeps a site's data and answers questions about it. The playtest site keeps its boards in SQLite, a database that lives in a single file."
+
+SQL:
+  chapter: 4
+  kind: cs
+  means: "The language you write to make tables in a database and to ask it for rows, such as `SELECT number, tier FROM boards`."
+
+migration:
+  chapter: 4
+  kind: cs
+  means: "A numbered SQL file that changes the database's tables one step. sqlx runs each migration once, in order, and notes which ones it has run."
+
+connection pool:
+  chapter: 4
+  kind: cs
+  means: "A set of open connections to a database that requests borrow and give back, so no request waits for a new connection. sqlx's `SqlitePool` is one."
+
+in-memory database:
+  chapter: 4
+  kind: cs
+  means: "A database that lives only in the program's memory and is gone when the program ends. The tests use one, so every test starts from the same rows."

@@ -9,9 +9,6 @@ tags: [rust, topcoat]
 # title, part and description into the new chapter's front matter and delete
 # its entry here.
 coming:
-  - title: A database
-    part: Boards and notes
-    description: Keep the boards in SQLite with sqlx, and test the code that reads them.
   - title: One page per board
     part: Boards and notes
     description: Give every board a page of its own, found by a parameter in its path.
