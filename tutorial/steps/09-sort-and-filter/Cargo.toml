@@ -1,0 +1,21 @@
+[package]
+name = "playtest"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["macros", "migrate", "runtime-tokio", "sqlite"] }
+tokio = { version = "1.51.1", features = ["macros", "rt-multi-thread"] }
+topcoat = { version = "0.12.1", default-features = false, features = ["asset", "discover", "font-fontsource", "metadata", "router", "runtime", "serve", "tailwind", "ui", "view"] }
+
+[build-dependencies]
+topcoat = { version = "0.12.1", default-features = false, features = ["tailwind"] }
+
+# Speed up compilation while keeping file and line numbers in error backtraces.
+[profile.dev]
+debug = "line-tables-only"
+
+# Speed up compilation by skipping debug information for dependencies.
+[profile.dev.package."*"]
+debug = false

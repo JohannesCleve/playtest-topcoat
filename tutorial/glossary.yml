@@ -196,3 +196,23 @@ key:
   chapter: 8
   kind: topcoat
   means: "A value that tells a loop's iterations apart, such as `#[key(note.id)]`. A loop needs one when something inside it, such as a signal, needs an identity."
+
+shard:
+  chapter: 9
+  kind: topcoat
+  means: "A component, marked `#[shard]`, that the server can render again on its own. It renders with the page first, and when an expression passed to it changes, the browser asks its own path for new HTML and fits it into the page."
+
+enum:
+  chapter: 9
+  kind: rust
+  means: "A type whose value is one of a fixed list of variants, such as `Order::Newest`. A `match` on an enum must cover every variant."
+
+trait:
+  chapter: 9
+  kind: rust
+  means: "Something that several types can do, such as `FromStr`, which `parse` uses. `impl FromStr for Order` says how one type does it."
+
+wildcard:
+  chapter: 9
+  kind: cs
+  means: "A character in a pattern that stands for other text. In SQL's `LIKE`, `%` stands for any text and `_` for exactly one character."

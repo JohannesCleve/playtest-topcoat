@@ -9,9 +9,6 @@ tags: [rust, topcoat]
 # title, part and description into the new chapter's front matter and delete
 # its entry here.
 coming:
-  - title: Sort and filter
-    part: A page that reacts
-    description: Sort and filter a board's notes, with a shard the server renders again.
   - title: Sign in
     part: The owner's side
     description: A password, a session and pages that only the game's maker can open.
