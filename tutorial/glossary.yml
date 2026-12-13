@@ -241,3 +241,18 @@ upsert:
   chapter: 10
   kind: cs
   means: "An insert that updates the row instead when it's already there. SQLite writes it as `INSERT ... ON CONFLICT ... DO UPDATE`."
+
+triage:
+  chapter: 11
+  kind: cs
+  means: "Sorting through reports to decide what happens to each one: what gets fixed first, what later, and what not at all."
+
+check constraint:
+  chapter: 11
+  kind: cs
+  means: "A rule that the database tests on every row it writes, such as `CHECK (status IN (...))`. A row that breaks it is refused."
+
+TryFrom:
+  chapter: 11
+  kind: rust
+  means: "The trait for a conversion from one type to another that can fail. `try_from` returns a `Result`, with the new value or the reason it failed."

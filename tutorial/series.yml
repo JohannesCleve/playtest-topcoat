@@ -9,9 +9,6 @@ tags: [rust, topcoat]
 # title, part and description into the new chapter's front matter and delete
 # its entry here.
 coming:
-  - title: Triage
-    part: The owner's side
-    description: Mark each note as fixed, planned or won't fix, and show players what happened to it.
   - title: Ship it
     part: Online
     description: Move to Postgres, and put the site on the internet with Laravel Cloud.
