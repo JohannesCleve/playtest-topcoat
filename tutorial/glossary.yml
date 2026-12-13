@@ -126,3 +126,28 @@ memoize:
   chapter: 5
   kind: cs
   means: "To keep a function's result, so that a second call with the same arguments gets it without running again. Topcoat's `#[memoize]` keeps it for one request."
+
+foreign key:
+  chapter: 6
+  kind: cs
+  means: "A column whose value must be the key of a row in another table, such as a note's board. The database refuses a row that points at nothing."
+
+validation:
+  chapter: 6
+  kind: cs
+  means: "Checking what a visitor sent against the rules it must pass, before the site keeps it. It belongs on the server, because anyone can skip the browser."
+
+deserialize:
+  chapter: 6
+  kind: rust
+  means: "To turn data that arrived as text, such as form fields or JSON, into a Rust value. serde's `#[derive(Deserialize)]` writes the code for a struct."
+
+route:
+  chapter: 6
+  kind: topcoat
+  means: "A function that answers a request with something other than a page, such as the answer to a form. `#[route(POST)]` makes one."
+
+Post/Redirect/Get:
+  chapter: 6
+  kind: cs
+  means: "Answering a form's POST with a redirect to a page, which the browser then loads with GET. Reloading the page then reads it again, and doesn't send the form twice."
