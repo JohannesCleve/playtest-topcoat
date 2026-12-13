@@ -406,7 +406,10 @@ assert (OUT / "cli/bin/topcoat").exists()
 # the copy needs to be one too: the dev server reads .gitignore files upward
 # until it meets one, and this repository's own ignores target/, where the
 # copy sits.
-shutil.copytree(START, WORK)
+# The copy gets new timestamps. The build folder is shared with earlier runs
+# from other folders, and with the old timestamps Cargo would keep a binary
+# that looks for its assets in one of those.
+shutil.copytree(START, WORK, copy_function=shutil.copy)
 subprocess.run(["git", "init", "-q"], cwd=WORK, check=True)
 os.symlink(TARGET / "site", WORK / "target")
 formatted("chapter 1")

@@ -1,8 +1,9 @@
 // Takes a picture of one page of the reader's site, the way a reader's browser
 // shows it: Google Chrome without a window, 800 pixels wide, at twice the
 // pixel density, in light mode. It waits until the page holds the text given
-// with --wait, so a picture taken after an edit shows the rebuilt page. It
-// prints the page's title and text as one JSON line, for the replay to check.
+// with --wait, so a picture taken after an edit shows the rebuilt page, and
+// until the page's web fonts have loaded. It prints the page's title and text
+// as one JSON line, for the replay to check.
 //
 // Chrome is driven through its DevTools protocol, over the WebSocket that Node
 // has built in, so nothing needs installing. Chrome is the one at CHROME, or
@@ -94,7 +95,8 @@ try {
       await sleep(400);
       return false;
     }
-    return true;
+    // A web font may still be loading, and the picture must show it.
+    return tab.page(`document.fonts.status === 'loaded'`);
   });
   await sleep(300);
   const seen = await tab.page(`({ title: document.title, text: document.body.innerText.trim() })`);

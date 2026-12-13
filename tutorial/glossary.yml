@@ -56,3 +56,28 @@ status code:
   chapter: 2
   kind: cs
   means: "The number at the start of every response that says how the request went, such as 200 for a page that's there and 404 for one that isn't."
+
+utility class:
+  chapter: 3
+  kind: cs
+  means: "A CSS class that does one small thing, such as `flex` or `px-4`. Tailwind writes the CSS for each one your markup uses, so a page gets its look from the classes on its elements."
+
+build script:
+  chapter: 3
+  kind: rust
+  means: "A file `build.rs` next to `Cargo.toml`, which Cargo compiles and runs before it compiles your crate. Topcoat's Tailwind integration uses one to write the site's stylesheet."
+
+Preflight:
+  chapter: 3
+  kind: cs
+  means: "Tailwind's base styles. They undo what browsers do on their own, such as the size of a heading and the bullets of a list, so that every style comes from your classes."
+
+design token:
+  chapter: 3
+  kind: cs
+  means: "A named value in a design, such as the colour `--primary`. Components use the name, never the value, so changing one token changes every component that uses it."
+
+web font:
+  chapter: 3
+  kind: cs
+  means: "A font that a page loads along with its stylesheet, so that visitors see it whether or not their computer has it."
