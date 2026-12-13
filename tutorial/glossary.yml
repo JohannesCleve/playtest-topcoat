@@ -256,3 +256,33 @@ TryFrom:
   chapter: 11
   kind: rust
   means: "The trait for a conversion from one type to another that can fail. `try_from` returns a `Result`, with the new value or the reason it failed."
+
+database server:
+  chapter: 12
+  kind: cs
+  means: "A program of its own that keeps a database and answers queries from other programs over the network, such as Postgres. The site connects to it with an address."
+
+environment variable:
+  chapter: 12
+  kind: cs
+  means: "A name and a value that a program gets from whoever starts it, such as `PORT=8080`. A host gives a site its settings and secrets this way, and a `.env` file stands in for it on your computer."
+
+TLS:
+  chapter: 12
+  kind: cs
+  means: "Transport Layer Security: the encryption behind HTTPS, which also protects the connection between a site and its database."
+
+test database:
+  chapter: 12
+  kind: sqlx
+  means: "A database that `#[sqlx::test]` makes for one test, with the migrations run, and deletes again when the test passes."
+
+release build:
+  chapter: 12
+  kind: rust
+  means: "A build with `--release`, which the compiler optimizes. It takes longer to make than a debug build, and runs faster. Sites on the internet run one."
+
+asset:
+  chapter: 12
+  kind: topcoat
+  means: "A file the browser fetches beside the page, such as the stylesheet, a font or the runtime's script. A build bundles them into an `assets` folder with a `manifest.toml` that lists them."

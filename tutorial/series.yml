@@ -4,11 +4,6 @@ summary: Build a website in Rust with Topcoat, where the people who play Plus Ou
 # Lowercase names of the languages and crates the series teaches.
 tags: [rust, topcoat]
 
-# The chapters not written yet, in order. They follow the last written
-# chapter, and the site lists them as coming soon. To write one, move its
-# title, part and description into the new chapter's front matter and delete
-# its entry here.
-coming:
-  - title: Ship it
-    part: Online
-    description: Move to Postgres, and put the site on the internet with Laravel Cloud.
+# Every chapter is written. To announce a new one before it is, add a
+# coming list with its title, part and description, and the site lists it
+# as coming soon.
