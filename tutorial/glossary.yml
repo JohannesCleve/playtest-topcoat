@@ -106,3 +106,23 @@ in-memory database:
   chapter: 4
   kind: cs
   means: "A database that lives only in the program's memory and is gone when the program ends. The tests use one, so every test starts from the same rows."
+
+placeholder:
+  chapter: 5
+  kind: cs
+  means: "A gap in an SQL query, written `?`, that the database fills with a value sent along with the query. sqlx's `bind` sends the value."
+
+SQL injection:
+  chapter: 5
+  kind: cs
+  means: "An attack where a visitor's input ends up as part of a query's SQL and changes what the query does. Placeholders prevent it, because the database never reads their values as SQL."
+
+path parameter:
+  chapter: 5
+  kind: topcoat
+  means: "A part of a page's address that the page reads as a value, such as the 3 in `/boards/3`. `module_param!` declares one."
+
+memoize:
+  chapter: 5
+  kind: cs
+  means: "To keep a function's result, so that a second call with the same arguments gets it without running again. Topcoat's `#[memoize]` keeps it for one request."

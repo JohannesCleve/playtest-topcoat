@@ -29,7 +29,7 @@ snippets = [node.value for node in ast.walk(ast.parse(script.read_text()))
 sources = snippets + [p.read_text() for p in step.rglob("*")
                       if p.suffix in (".rs", ".toml", ".css", ".html", ".sh", ".sql") and "target" not in p.parts]
 # Replays that keep snapshots of each stage's files.
-sources += [p.read_text() for p in out.glob("snapshots/*/*") if p.suffix in (".rs", ".toml", ".css", ".html", ".sh", ".sql")]
+sources += [p.read_text() for p in out.glob("snapshots/*/**/*") if p.suffix in (".rs", ".toml", ".css", ".html", ".sh", ".sql")]
 THREAD = re.compile(r"^(thread '[^']+') \(\d+\)")
 TIMING = re.compile(r"finished in \d+\.\d+s$")
 BUILD_TIME = re.compile(r"(target\(s\) in )[\dm. ]+s$")
