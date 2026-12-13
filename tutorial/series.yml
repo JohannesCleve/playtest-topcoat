@@ -9,9 +9,6 @@ tags: [rust, topcoat]
 # title, part and description into the new chapter's front matter and delete
 # its entry here.
 coming:
-  - title: Me too
-    part: A page that reacts
-    description: A button that asks the server to count one more player who agrees.
   - title: Sort and filter
     part: A page that reacts
     description: Sort and filter a board's notes, with a shard the server renders again.

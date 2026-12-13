@@ -176,3 +176,23 @@ bind attribute:
   chapter: 7
   kind: topcoat
   means: "An attribute that starts with `:`, such as `:disabled=$(...)`. The browser sets it again whenever its expression's value changes."
+
+procedure:
+  chapter: 8
+  kind: topcoat
+  means: "An async server function, marked `#[procedure]`, that a runtime expression in the browser calls with `.await`. Its arguments and its result travel between Rust and JavaScript."
+
+discovery:
+  chapter: 8
+  kind: topcoat
+  means: "How the router finds the parts of a site that `module_router!()` doesn't register, such as procedures, shards and fonts. `.discover()` collects every one in the program."
+
+identity:
+  chapter: 8
+  kind: topcoat
+  means: "What tells a signal apart from the others on a page. Topcoat builds it from where the signal is made: in which component, inside which loop."
+
+key:
+  chapter: 8
+  kind: topcoat
+  means: "A value that tells a loop's iterations apart, such as `#[key(note.id)]`. A loop needs one when something inside it, such as a signal, needs an identity."
